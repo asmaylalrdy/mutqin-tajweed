@@ -5,11 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Mutqin-tajweed — المُتقِن في التجويد: مرجع علمي شامل وميسّر لأحكام تجويد القرآن الكريم على رواية حفص عن عاصم." />
   <title>Mutqin-tajweed | المُتقِن في التجويد</title>
-  <!-- خطوط عربية أنيقة وواضحة -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-  
+
   <style>
     :root {
       --bg-main: #FAF7F2;
@@ -54,12 +53,11 @@
     body {
       background-color: var(--bg-main);
       color: var(--text-main);
-      line-height: 1.7;
+      line-height: 1.75;
       transition: background-color 0.3s ease, color 0.3s ease;
-      padding-bottom: 80px;
+      padding-bottom: 84px;
     }
 
-    /* الشريط العلوي */
     header {
       background-color: var(--bg-card);
       border-bottom: 1px solid var(--border-color);
@@ -132,17 +130,15 @@
       color: var(--primary);
     }
 
-    /* الحاوية الرئيسية */
     .container {
-      max-width: 900px;
+      max-width: 920px;
       margin: 0 auto;
       padding: 20px 16px;
     }
 
-    /* إدارة الصفحات */
     .page {
       display: none;
-      animation: fadeIn 0.3s ease;
+      animation: fadeIn 0.28s ease;
     }
 
     .page.active {
@@ -154,7 +150,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* بطاقة الترحيب (Hero Section) */
     .hero-card {
       background: linear-gradient(135deg, #0F5132 0%, #0A3622 100%);
       color: #FFFFFF;
@@ -198,7 +193,7 @@
       font-size: 0.95rem;
       color: #E2ECE7;
       margin-bottom: 20px;
-      max-width: 600px;
+      max-width: 640px;
     }
 
     .hero-btns {
@@ -239,10 +234,8 @@
       background: rgba(255, 255, 255, 0.22);
     }
 
-    /* شريط البحث */
     .search-box {
       margin-bottom: 24px;
-      position: relative;
     }
 
     .search-box input {
@@ -261,7 +254,6 @@
       border-color: var(--primary);
     }
 
-    /* عناوين الأقسام */
     .section-title {
       display: flex;
       justify-content: space-between;
@@ -275,10 +267,9 @@
       color: var(--primary);
     }
 
-    /* شبكة الأبواب */
     .chapters-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
       gap: 14px;
       margin-bottom: 28px;
     }
@@ -330,12 +321,11 @@
     }
 
     .chapter-meta {
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: var(--primary);
       font-weight: 700;
     }
 
-    /* البطاقات العامة للصفحات الداخلية */
     .content-card {
       background-color: var(--bg-card);
       border: 1px solid var(--border-color);
@@ -356,10 +346,39 @@
     .content-card h3 {
       color: var(--accent);
       font-size: 1.05rem;
-      margin: 16px 0 8px;
+      margin: 18px 0 8px;
     }
 
-    /* بطاقة خلاصة الدرس */
+    .lesson-item {
+      background: var(--bg-soft);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 15px 18px;
+      margin-bottom: 12px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      transition: 0.2s;
+    }
+
+    .lesson-item:hover {
+      border-color: var(--primary);
+      transform: translateX(-3px);
+    }
+
+    .lesson-item h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .lesson-item span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
     .summary-box {
       background-color: var(--bg-soft);
       border-right: 4px solid var(--accent);
@@ -368,15 +387,41 @@
       margin-bottom: 18px;
     }
 
+    .summary-box p {
+      margin-bottom: 6px;
+      font-size: 0.94rem;
+    }
+
+    .bullet-list {
+      padding-right: 20px;
+      margin-bottom: 14px;
+    }
+
+    .bullet-list li {
+      margin-bottom: 8px;
+    }
+
+    .note-box {
+      background: var(--accent-soft);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 12px 0;
+    }
+
+    .example-card {
+      background: var(--bg-soft);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
     .quran-example {
       font-family: 'Amiri Quran', serif;
-      font-size: 1.65rem;
+      font-size: 1.7rem;
       text-align: center;
-      padding: 16px;
-      background: var(--bg-soft);
-      border-radius: 12px;
-      margin: 12px 0;
       line-height: 2.2;
+      margin-bottom: 8px;
     }
 
     .tajweed-highlight {
@@ -385,16 +430,26 @@
       text-decoration: underline dotted;
     }
 
+    body.dark-mode .tajweed-highlight {
+      color: #FF7B6B;
+    }
+
     body.no-tajweed-colors .tajweed-highlight {
       color: inherit;
       text-decoration: none;
     }
 
-    /* عناصر الإعدادات */
+    .example-meta {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
     .setting-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
       padding: 14px 0;
       border-bottom: 1px solid var(--border-color);
     }
@@ -423,7 +478,6 @@
       cursor: pointer;
     }
 
-    /* التذييل وروابط المعلومات */
     .footer-links {
       display: flex;
       flex-wrap: wrap;
@@ -451,7 +505,6 @@
       color: var(--primary);
     }
 
-    /* شريط التنقل السفلي */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -489,7 +542,6 @@
 </head>
 <body>
 
-  <!-- الشريط العلوي -->
   <header>
     <div class="brand" onclick="navigateTo('home')">
       <div class="brand-icon">مُ</div>
@@ -518,28 +570,23 @@
           <button class="btn btn-gold" onclick="document.getElementById('chapters-section').scrollIntoView({behavior:'smooth'})">
             📖 استكشف أبواب المرجع
           </button>
-          <button class="btn btn-outline-light" onclick="navigateTo('lesson-sample')">
-            ✨ نموذج درس تفاعلي
+          <button class="btn btn-outline-light" onclick="openFirstLesson()">
+            ✨ ابدأ أول درس
           </button>
         </div>
       </div>
 
-      <!-- البحث السريع -->
       <div class="search-box">
-        <input type="text" id="chapterSearch" placeholder="🔍 ابحث عن باب أو حكم (مثل: الإخفاء، المدود، مخارج الحروف)..." onkeyup="filterChapters()">
+        <input type="text" id="chapterSearch" placeholder="🔍 ابحث عن باب أو حكم أو درس (مثل: الإخفاء، المدود، الراء، القلقلة)..." onkeyup="filterContent()">
       </div>
 
-      <!-- أبواب المرجع الشامل -->
       <div class="section-title" id="chapters-section">
         <h3>أبواب المرجع العلمي</h3>
-        <span style="font-size:0.85rem; color:var(--text-muted);">10 أبواب رئيسية</span>
+        <span id="chaptersCountLabel" style="font-size:0.85rem; color:var(--text-muted);">10 أبواب رئيسية</span>
       </div>
 
-      <div class="chapters-grid" id="chaptersGrid">
-        <!-- يتم توليد الأبواب عبر JavaScript -->
-      </div>
+      <div class="chapters-grid" id="chaptersGrid"></div>
 
-      <!-- روابط سريعة في أسفل الصفحة الرئيسية -->
       <div class="footer-links">
         <button class="link-pill" onclick="navigateTo('settings')">⚙️ الإعدادات</button>
         <button class="link-pill" onclick="navigateTo('privacy')">🛡️ سياسة الخصوصية</button>
@@ -547,35 +594,27 @@
       </div>
     </section>
 
-    <!-- 2. صفحة نموذج درس مرجعي -->
-    <section id="page-lesson-sample" class="page">
-      <button class="link-pill" style="margin-bottom:14px;" onclick="navigateTo('home')">← العودة للرئيسية</button>
+    <!-- 2. صفحة قائمة دروس الباب -->
+    <section id="page-chapter" class="page">
+      <button class="link-pill" style="margin-bottom:14px;" onclick="navigateTo('home')">← العودة إلى الأبواب</button>
       <div class="content-card">
-        <h2>باب النون الساكنة والتنوين: الإظهار الحلقي</h2>
-        
-        <div class="summary-box">
-          <strong>📌 بطاقة الخلاصة السريعة:</strong><br>
-          • <strong>التعريف:</strong> إخراج النون الساكنة أو التنوين من مخرجهما بغير غنة زائدة.<br>
-          • <strong>حروفه (6):</strong> ء ، هـ ، ع ، ح ، غ ، خ (أخي هاك علماً حازه غير خاسر).<br>
-          • <strong>السبب:</strong> بُعد مخرج النون (طرف اللسان) عن مخرج الحروف الستة (الحلق).
-        </div>
-
-        <h3>الشرح التفصيلي</h3>
-        <p>
-          إذا وقع حرف من حروف الحلق الستة بعد النون الساكنة (في كلمة أو كلمتين) أو بعد التنوين (ولا يكون إلا في كلمتين)، وجب إظهار النون الساكنة أو التنوين إظهاراً واضحاً دون سكت أو تشديد أو تطويل للغنة.
-        </p>
-
-        <h3>أمثلة قرآنية تطبيقية</h3>
-        <div class="quran-example">
-          ﴿ مَ<span class="tajweed-highlight">نْ آ</span>مَنَ ﴾ &nbsp;•&nbsp; ﴿ يَ<span class="tajweed-highlight">نْهَ</span>وْنَ ﴾ &nbsp;•&nbsp; ﴿ سَمِيعٌ <span class="tajweed-highlight">عَ</span>لِيمٌ ﴾ &nbsp;•&nbsp; ﴿ مِنْ <span class="tajweed-highlight">خَ</span>يْرٍ ﴾
-        </div>
-        <p style="font-size:0.85rem; color:var(--text-muted); text-align:center;">
-          * يمكنك إظهار أو إخفاء التلوين التجويدي من صفحة الإعدادات.
-        </p>
+        <span class="chapter-num" id="chapterDetailNum">الباب</span>
+        <h2 id="chapterDetailTitle" style="margin-top:8px;">عنوان الباب</h2>
+        <p id="chapterDetailDesc" style="color:var(--text-muted); margin-bottom:16px;"></p>
+        <div id="chapterLessonsList"></div>
       </div>
     </section>
 
-    <!-- 3. صفحة الإعدادات -->
+    <!-- 3. صفحة الدرس المرجعي -->
+    <section id="page-lesson" class="page">
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+        <button class="link-pill" onclick="backToCurrentChapter()">← دروس الباب</button>
+        <button class="link-pill" onclick="navigateTo('home')">🏠 الرئيسية</button>
+      </div>
+      <div class="content-card" id="lessonDetailContent"></div>
+    </section>
+
+    <!-- 4. صفحة الإعدادات -->
     <section id="page-settings" class="page">
       <div class="content-card">
         <h2>⚙️ إعدادات التطبيق</h2>
@@ -583,4 +622,959 @@
         <div class="setting-row">
           <div class="setting-info">
             <h4>المظهر الليلي (Dark Mode)</h4>
-            <p>تفعيل الخلفية الداكنة لراحة العين أثناء القراءة
+            <p>تفعيل الخلفية الداكنة لراحة العين أثناء القراءة الليلية</p>
+          </div>
+          <button class="toggle-btn" onclick="toggleDarkMode()" id="darkModeLabel">تبديل المظهر</button>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <h4>حجم الخط العام</h4>
+            <p>تخصيص حجم النصوص والشروح لسهولة القراءة</p>
+          </div>
+          <select id="fontSizeSelect" onchange="changeFontSize(this.value)">
+            <option value="15px">صغير</option>
+            <option value="16px" selected>متوسط (افتراضي)</option>
+            <option value="18px">كبير</option>
+            <option value="20px">كبير جداً</option>
+          </select>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <h4>التلوين التجويدي للأمثلة</h4>
+            <p>تمييز موضع الحكم التجويدي بلون مختلف داخل الآيات</p>
+          </div>
+          <button class="toggle-btn" onclick="toggleTajweedColors()" id="tajweedColorLabel">مُفعّل ✅</button>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <h4>معلومات التطبيق والخصوصية</h4>
+            <p>الاطلاع على سياسة الخصوصية وبيانات المطور</p>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button class="toggle-btn" onclick="navigateTo('privacy')">الخصوصية</button>
+            <button class="toggle-btn" onclick="navigateTo('developer')">المطور</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. صفحة سياسة الخصوصية -->
+    <section id="page-privacy" class="page">
+      <div class="content-card">
+        <h2>🛡️ سياسة الخصوصية</h2>
+        <p>
+          نحن في تطبيق <strong>«المُتقِن في التجويد» (Mutqin-tajweed)</strong> نحترم خصوصيتك ونلتزم بحماية بياناتك الشخصية وتقديم تجربة تعليمية آمنة وشفافة.
+        </p>
+
+        <h3>1. البيانات التي يتم حفظها</h3>
+        <p>
+          يعمل التطبيق كمرجع علمي دون الحاجة لإنشاء حساب إلزامي. يتم تخزين تفضيلاتك (مثل: الوضع الليلي، حجم الخط، وإعدادات التلوين التجويدي) محلياً على جهازك فقط لضمان سرعة الأداء والعمل دون إنترنت.
+        </p>
+
+        <h3>2. مشاركة البيانات</h3>
+        <p>
+          لا يقوم التطبيق ببيع أو تأجير أو مشاركة أي بيانات شخصية للمستخدمين مع أي أطراف خارجية.
+        </p>
+
+        <h3>3. التواصل والاستفسارات</h3>
+        <p>
+          في حال وجود أي استفسار بخصوص سياسة الخصوصية أو محتوى التطبيق، يسعدنا تواصلك مباشرة مع مطور التطبيق عبر البريد الإلكتروني الموضح في صفحة «تعريف بالمطور».
+        </p>
+      </div>
+    </section>
+
+    <!-- 6. صفحة تعريف بالمطور -->
+    <section id="page-developer" class="page">
+      <div class="content-card">
+        <h2>👨‍💻 تعريف بالمطور</h2>
+        <p>
+          تم تصميم وتطوير تطبيق <strong>«المُتقِن في التجويد» (Mutqin-tajweed)</strong> ليكون مرجعاً علمياً رقمياً ميسّراً يخدم طلاب العلم وعموم المسلمين في ضبط تلاوة كتاب الله العزيز.
+        </p>
+
+        <div class="summary-box" style="margin-top:16px;">
+          <p><strong>الاسم:</strong> Ismail Ahmed Ismail</p>
+          <p><strong>البريد الإلكتروني للتواصل:</strong> <a href="mailto:asmaylalrdy744@gmail.com" style="color:var(--primary); font-weight:700;">asmaylalrdy744@gmail.com</a></p>
+          <p><strong>المستودع:</strong> Mutqin-tajweed</p>
+          <p><strong>مجال العمل:</strong> تطوير تطبيقات الويب التقدمية (PWA) والتطبيقات التعليمية والخدمية باللغة العربية.</p>
+        </div>
+
+        <h3>ملاحظاتك واقتراحاتك</h3>
+        <p>
+          نرحب بأي ملاحظات علمية أو اقتراحات تقنية تسهم في تطوير هذا المرجع وتحسين دقته وفائدته للجميع.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-item active" id="nav-home" onclick="navigateTo('home')">
+      <span class="icon">🏠</span>
+      <span>الرئيسية</span>
+    </button>
+    <button class="nav-item" id="nav-chapter" onclick="openFirstChapter()">
+      <span class="icon">📚</span>
+      <span>الأبواب</span>
+    </button>
+    <button class="nav-item" id="nav-settings" onclick="navigateTo('settings')">
+      <span class="icon">⚙️</span>
+      <span>الإعدادات</span>
+    </button>
+    <button class="nav-item" id="nav-privacy" onclick="navigateTo('privacy')">
+      <span class="icon">🛡️</span>
+      <span>الخصوصية</span>
+    </button>
+    <button class="nav-item" id="nav-developer" onclick="navigateTo('developer')">
+      <span class="icon">👨‍💻</span>
+      <span>المطور</span>
+    </button>
+  </nav>
+
+  <script>
+    const TAJWEED_DATA = [
+      {
+        id: "ch-01",
+        num: "الباب 01",
+        title: "مقدمات علم التجويد",
+        description: "التعريف، الحكم، مراتب القراءة، اللحن الجلي والخفي، الاستعاذة والبسملة.",
+        lessons: [
+          {
+            id: "l-01-01",
+            title: "تعريف التجويد وحكمه ومراتب القراءة",
+            readTime: "4 دقائق",
+            summary: {
+              definition: "لغةً: التحسين والإتقان. واصطلاحاً: إخراج كل حرف من مخرجه مع إعطائه حقه ومستحقه.",
+              letters: "جميع حروف الهجاء",
+              durationOrRule: "العلم به فرض كفاية، والعمل به فرض عين على كل قارئ للقرآن.",
+              quickExample: "﴿ وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا ﴾"
+            },
+            explanation: [
+              "حق الحرف هو صفاته اللازمة التي لا تنفك عنه كالجهر والاستعلاء والقلقلة، ومستحق الحرف هو صفاته العارضة الناشئة عن تلك الصفات كالتفخيم والترقيق والإخفاء.",
+              "مراتب القراءة ثلاثة: التحقيق (القراءة بتمهل واطمئنان مع مراعاة الأحكام وتناسب التعليم)، والتدوير (التوسط بين الحذر والتحقيق)، والحدر (الإسراع في القراءة مع المحافظة التامة على أحكام التجويد)."
+            ],
+            notes: [
+              "السرعة في الحدر لا تعني إسقاط الغنن أو المدود أو اختلاس الحركات.",
+              "التلقي والمشافهة من أهل الإتقان أصل راسخ في هذا العلم."
+            ],
+            examples: [
+              {
+                verse: "وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا",
+                highlight: "رَتِّلِ الْقُرْآنَ",
+                surah: "المزمل",
+                ayah: 4,
+                note: "الأمر بترتيل القرآن بتأنٍّ وبيان للحروف والحركات."
+              }
+            ]
+          },
+          {
+            id: "l-01-02",
+            title: "اللحن الجلي واللحن الخفي",
+            readTime: "3 دقائق",
+            summary: {
+              definition: "اللحن هو الميل عن الصواب في القراءة؛ وهو قسمان: جلي (ظاهر) وخفي (غير ظاهر إلا للمهرة).",
+              letters: "الحركات والحروف والأحكام",
+              durationOrRule: "اللحن الجلي يحرم تعمده ويدخل في الإثم، واللحن الخفي يكره تعمده عند أهل الأداء.",
+              quickExample: "تغيير ضمة بفتحة أو كسرة، أو ترك غنة أو مد"
+            },
+            explanation: [
+              "اللحن الجلي: خطأ يطرأ على الألفاظ فيخلّ بالمعنى أو بالإعراب أو يغيّر حرفاً بآخر، مثل إبدال الطاء تاءً أو تغيير حركة إعرابية.",
+              "اللحن الخفي: خطأ يطرأ على الألفاظ فيخلّ بعُرف القراءة دون أن يخلّ بالمعنى غالباً، مثل ترك الغنة، أو عدم إشباع المد، أو ترقيق المفخم."
+            ],
+            notes: [
+              "التمييز بينهما يساعد القارئ على ضبط أخطائه بدقة أثناء المراجعة."
+            ],
+            examples: [
+              {
+                verse: "صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ",
+                highlight: "أَنْعَمْتَ",
+                surah: "الفاتحة",
+                ayah: 7,
+                note: "ضبط حركة التاء بالفتح (أَنْعَمْتَ) مثال على سلامة الأداء من اللحن الجلي."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "ch-02",
+        num: "الباب 02",
+        title: "مخارج الحروف",
+        description: "المخارج العامة الخمسة والمخارج الخاصة السبعة عشر بالتفصيل.",
+        lessons: [
+          {
+            id: "l-02-01",
+            title: "المخارج العامة الخمسة",
+            readTime: "5 دقائق",
+            summary: {
+              definition: "المخرج هو محل خروج الحرف وتمييزه عن غيره؛ والمخارج العامة خمسة رئيسية.",
+              letters: "الجوف، الحلق، اللسان، الشفتان، الخيشوم",
+              durationOrRule: "تتفرع منها سبعة عشر مخرجاً خاصاً على القول المختار عند الجمهور.",
+              quickExample: "الجوف (حروف المد الثلاثة: ا ، و ، ي الساكنة المجانس ما قبلها)"
+            },
+            explanation: [
+              "1. الجوف: الخلاء الداخل في الفم والحلق، وهو مخرج حروف المد الثلاثة.",
+              "2. الحلق: وبه ثلاثة مخارج خاصة (أقصى الحلق، وسط الحلق، أدنى الحلق).",
+              "3. اللسان: وهو أوسع المخارج ويضم عشرة مخارج خاصة.",
+              "4. الشفتان: وبهما مخرجان خاصان (الفاء، والواو غير المدية والباء والميم).",
+              "5. الخيشوم: أقصى الأنف، وهو مخرج الغنة."
+            ],
+            notes: [
+              "حروف الجوف مقدّرة لا تعتمد على حيز محقق كاللسان أو الحلق، بل تنتهي بانتهاء الهواء."
+            ],
+            examples: [
+              {
+                verse: "نُوحِيهَا",
+                highlight: "نُوحِيهَا",
+                surah: "هود",
+                ayah: 49,
+                note: "اجتمعت فيها حروف المد الثلاثة الجوفية في كلمة واحدة."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "ch-03",
+        num: "الباب 03",
+        title: "صفات الحروف",
+        description: "الصفات التي لها ضد والصفات التي لا ضد لها وثمرة معرفتها.",
+        lessons: [
+          {
+            id: "l-03-01",
+            title: "الصفات التي لها ضد (الهمس والجهر، الشدة والتوسط والرخاوة)",
+            readTime: "5 دقائق",
+            summary: {
+              definition: "الصفة هي هيئة عارضة للحرف عند حصوله في المخرج؛ وتنقسم إلى صفات متضادة وغيرها.",
+              letters: "الهمس (فحثه شخص سكت) • التوسط (لن عمر) • الاستعلاء (خص ضغط قظ)",
+              durationOrRule: "الهمس جريان النفس، والجهر انحباس النفس؛ والشدة انحباس الصوت، والرخاوة جريانه.",
+              quickExample: "﴿ فَحَثَّهُ شَخْصٌ سَكَتَ ﴾ • ﴿ خُصَّ ضَغْطٍ قِظْ ﴾"
+            },
+            explanation: [
+              "الصفات المتضادة خمس أزواج (وتكتمل بـ 11 صفة لوجود التوسط بين الشدة والرخاوة): الهمس ضد الجهر، والشدة والتوسط ضد الرخاوة، والاستعلاء ضد الاستفال، والإطباق ضد الانفتاح، والإذلاق ضد الإصمات.",
+              "الاستعلاء هو ارتفاع أقصى اللسان إلى الحنك الأعلى، وضده الاستفال وهو انخفاضه."
+            ],
+            notes: [
+              "حروف (لن عمر) متوسطة بين الشدة والرخاوة فلا ينحبس الصوت انحباساً تاماً ولا يجري جرياناً مطلقاً."
+            ],
+            examples: [
+              {
+                verse: "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
+                highlight: "نَسْتَعِينُ",
+                surah: "الفاتحة",
+                ayah: 5,
+                note: "السين والتاء فيهما همس واضح مع مراعاة عدم المبالغة."
+              }
+            ]
+          },
+          {
+            id: "l-03-02",
+            title: "الصفات التي لا ضد لها (القلقلة، الغنة، الصفير، اللين، وغيرها)",
+            readTime: "5 دقائق",
+            summary: {
+              definition: "صفات لازمة لبعض الحروف ولا يقابلها ضد في علم التجويد.",
+              letters: "القلقلة (قطب جد) • الصفير (ص، ز، س) • الغنة (النون والميم)",
+              durationOrRule: "القلقلة اضطراب المخرج عند السكون؛ ومراتبها (صغرى في الوسط، كبرى عند الوقف).",
+              quickExample: "﴿ قُلْ هُوَ اللَّهُ أَحَدٌ ﴾ • ﴿ يَجْعَلُونَ ﴾"
+            },
+            explanation: [
+              "من أهم الصفات التي لا ضد لها: القلقلة (ق، ط، ب، ج، د)، الصفير (ص، ز، س)، اللين (الواو والياء الساكنتان المفتوح ما قبلهما)، الانحراف (اللام والراء)، التكرير (الراء مع تجنّب المبالغة فيه)، التفشي (الشين)، الاستطالة (الضاد)، والغنة (النون والميم).",
+              "عند قلقلة الحرف الساكن لا تُمال حركته إلى فتحة أو كسرة أو ضمة بل تبقى ساكنة مضطربة في مخرجها."
+            ],
+            notes: [
+              "الراء تتصف بالتكرير الخفي المستحب، ويُمنع تكريرها المفرط الذي يولّد أكثر من راء."
+            ],
+            examples: [
+              {
+                verse: "قُلْ هُوَ اللَّهُ أَحَدٌ * اللَّهُ الصَّمَدُ",
+                highlight: "أَحَدٌ ... الصَّمَدُ",
+                surah: "الإخلاص",
+                ayah: 1,
+                note: "الدال الساكنة عند الوقف عليها تُقلقل قلقلة كبرى."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "ch-04",
+        num: "الباب 04",
+        title: "النون الساكنة والتنوين",
+        description: "الإظهار الحلقي، الإدغام، الإقلاب، والإخفاء الحقيقي ومراتبه.",
+        lessons: [
+          {
+            id: "l-04-01",
+            title: "الإظهار الحلقي",
+            readTime: "4 دقائق",
+            summary: {
+              definition: "إخراج النون الساكنة أو التنوين من مخرجهما من غير غنة ظاهرة كاملة.",
+              letters: "ء ، هـ ، ع ، ح ، غ ، خ",
+              durationOrRule: "واجب عند لقاء أحد حروف الحلق الستة بعد النون الساكنة أو التنوين.",
+              quickExample: "﴿ مَنْ آمَنَ ﴾ • ﴿ سَمِيعٌ عَلِيمٌ ﴾"
+            },
+            explanation: [
+              "تُظهر النون الساكنة مع حروف الحلق الستة في كلمة واحدة أو في كلمتين، بينما يأتي التنوين معها في كلمتين فقط.",
+              "سبب الإظهار بُعد مخرج النون (طرف اللسان) عن مخرج حروف الحلق."
+            ],
+            notes: [
+              "احذر من إخفاء النون أو تمطيط غنتها عند حروف الحلق."
+            ],
+            examples: [
+              {
+                verse: "مَنْ آمَنَ بِاللَّهِ وَالْيَوْمِ الْآخِرِ",
+                highlight: "مَنْ آمَنَ",
+                surah: "البقرة",
+                ayah: 62,
+                note: "نون ساكنة بعدها همزة في كلمتين؛ حكمها الإظهار الحلقي."
+              },
+              {
+                verse: "إِنَّ اللَّهَ سَمِيعٌ عَلِيمٌ",
+                highlight: "سَمِيعٌ عَلِيمٌ",
+                surah: "البقرة",
+                ayah: 181,
+                note: "تنوين بالضم بعده عين؛ حكمه الإظهار الحلقي."
+              }
+            ]
+          },
+          {
+            id: "l-04-02",
+            title: "الإدغام (بغنة وبغير غنة)",
+            readTime: "5 دقائق",
+            summary: {
+              definition: "إدخال حرف ساكن بحرف متحرك بحيث يصيران حرفاً واحداً مشدداً يرتفع اللسان عنده ارتفاعة واحدة.",
+              letters: "ي ، ر ، م ، ل ، و ، ن (مجموعة في: يَرْمَلُونَ)",
+              durationOrRule: "إدغام بغنة في (ينمو) حركتان، وإدغام بغير غنة في (اللام والراء).",
+              quickExample: "﴿ مَن يَقُولُ ﴾ • ﴿ مِنْ رَبِّهِمْ ﴾"
+            },
+            explanation: [
+              "ينقسم الإدغام إلى إدغام بغنة (ي، ن، م، و) وإدغام بغير غنة (ل، ر).",
+              "يشترط في إدغام النون الساكنة أن يكون في كلمتين؛ فإذا اجتمعت النون الساكنة مع الياء أو الواو في كلمة واحدة وجب الإظهار ويُسمى (إظهاراً مطلقاً)، مثل: (الدنيا، بنيان، صنوان، قنوان)."
+            ],
+            notes: [
+              "الإدغام في (اللام والراء) إدغام كامل بغير غنة عند حفص."
+            ],
+            examples: [
+              {
+                verse: "فَمَنْ يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُ",
+                highlight: "فَمَنْ يَعْمَلْ",
+                surah: "الزلزلة",
+                ayah: 7,
+                note: "نون ساكنة بعدها ياء في كلمتين؛ إدغام بغنة."
+              },
+              {
+                verse: "أُولَٰئِكَ عَلَىٰ هُدًى مِنْ رَبِّهِمْ",
+                highlight: "مِنْ رَبِّهِمْ",
+                surah: "البقرة",
+                ayah: 5,
+                note: "نون ساكنة بعدها راء؛ إدغام بغير غنة."
+              }
+            ]
+          },
+          {
+            id: "l-04-03",
+            title: "الإقلاب",
+            readTime: "3 دقائق",
+            summary: {
+              definition: "قلب النون الساكنة أو التنوين ميماً خالصة مخفاة بغنة مقدرها حركتان عند ملاقاتها حرف الباء.",
+              letters: "الباء (ب)",
+              durationOrRule: "حكمه الإقلاب مع غنة حركتين في كلمة أو كلمتين.",
+              quickExample: "﴿ مِن بَعْدِ ﴾ • ﴿ سَمِيعٌ بَصِيرٌ ﴾"
+            },
+            explanation: [
+              "يقع الإقلاب للنون الساكنة في كلمة واحدة مثل (ينبت)، وفي كلمتين مثل (من بعد)، وللتنوين لا يكون إلا في كلمتين مثل (عليماً بذات الصدور)."
+            ],
+            notes: [
+              "تُقلب النون أو التنوين ميماً أولاً ثم تُخفى عند الباء مع غنة حركتين دون كزّ شديد على الشفتين."
+            ],
+            examples: [
+              {
+                verse: "مِنْ بَعْدِ مَا جَاءَتْهُمُ الْبَيِّنَاتُ",
+                highlight: "مِنْ بَعْدِ",
+                surah: "البقرة",
+                ayah: 213,
+                note: "نون ساكنة بعدها باء؛ حكمها الإقلاب."
+              }
+            ]
+          },
+          {
+            id: "l-04-04",
+            title: "الإخفاء الحقيقي",
+            readTime: "4 دقائق",
+            summary: {
+              definition: "النطق بالحرف بصفة بين الإظهار والإدغام عارياً عن التشديد مع بقاء الغنة في الحرف الأول.",
+              letters: "بقية الحروف (15 حرفاً)",
+              durationOrRule: "إخفاء مع غنة حركتين، وتُفخّم الغنة إذا كان الحرف مفخماً وتُرقّق إذا كان مرققاً.",
+              quickExample: "﴿ مَنْ كَانَ ﴾ • ﴿ مَنصُورًا ﴾"
+            },
+            explanation: [
+              "حروف الإخفاء الحقيقي خمسة عشر حرفاً مجموعة في أوائل كلمات البيت المشهور: صف ذا ثنا كم جاد شخص قد سما دم طيباً زد في تقى ضع ظالماً."
+            ],
+            notes: [
+              "انتبه لتفخيم الغنة في (منصور، طيباً، ظلماً) وترقيقها في (من كان، ذا، ثنا)."
+            ],
+            examples: [
+              {
+                verse: "وَاللَّهُ غَفُورٌ حَلِيمٌ ... مَنْ كَانَ",
+                highlight: "مَنْ كَانَ",
+                surah: "البقرة",
+                ayah: 225,
+                note: "نون ساكنة بعدها كاف؛ إخفاء حقيقي بغنة مرققة."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "ch-05",
+        num: "الباب 05",
+        title: "الميم الساكنة والمشددتان",
+        description: "الإخفاء الشفوي، الإدغام المتماثل، الإظهار الشفوي، وأحكام الغنة.",
+        lessons: [
+          {
+            id: "l-05-01",
+            title: "أحكام الميم الساكنة الثلاثة",
+            readTime: "4 دقائق",
+            summary: {
+              definition: "للميم الساكنة ثلاثة أحكام بحسب الحرف الذي يليها: الإخفاء الشفوي، الإدغام الشفوي، والإظهار الشفوي.",
+              letters: "الباء (إخفاء) • الميم (إدغام) • باقي الحروف (إظهار)",
+              durationOrRule: "غنة حركتين في الإخفاء الشفوي والإدغام المتماثل الصغير، وإظهار من غير غنة زائدة في باقي الحروف.",
+              quickExample: "﴿ تَرْمِيهِم بِحِجَارَةٍ ﴾ • ﴿ لَهُم مَّا يَشَاءُونَ ﴾"
+            },
+            explanation: [
+              "1. الإخفاء الشفوي: إذا جاءت بعد الميم الساكنة (باء) فتُخفى الميم عند الباء بغنة حركتين.",
+              "2. الإدغام الشفوي (المتماثل الصغير): إذا جاءت بعد الميم الساكنة (ميم متحركة) فتُدغمان ميماً واحدة مشددة بغنة حركتين.",
+              "3. الإظهار الشفوي: في بقية الحروف (26 حرفاً) وتُظهر الميم بوضوح، ويُشتد الحذر عند (الواو والفاء) لاتحاد المخرج مع الواو وقربه مع الفاء."
+            ],
+            notes: [
+              "انتبه لإظهار الميم الساكنة عند الواو والفاء فلا تُخفى أو تُدغم."
+            ],
+            examples: [
+              {
+                verse: "وَمَا هُمْ بِمُؤْمِنِينَ",
+                highlight: "هُمْ بِمُؤْمِنِينَ",
+                surah: "البقرة",
+                ayah: 8,
+                note: "ميم ساكنة بعدها باء؛ إخفاء شفوي بغنة حركتين."
+              },
+              {
+                verse: "عَلَيْهِمْ وَلَا الضَّالِّينَ",
+                highlight: "عَلَيْهِمْ وَلَا",
+                surah: "الفاتحة",
+                ayah: 7,
+                note: "ميم ساكنة بعدها واو؛ إظهار شفوي مع الحذر من إخفائها."
+              }
+            ]
+          },
+          {
+            id: "l-05-02",
+            title: "النون والميم المشددتان",
+            readTime: "3 دقائق",
+            summary: {
+              definition: "كل نون أو ميم مشددة في القرآن الكريم يجب إظهار غنتها بمقدار حركتين.",
+              letters: "نّ ، مّ",
+              durationOrRule: "مقدار الغنة حركتان وصلاً ووقفاً.",
+              quickExample: "﴿ إِنَّ ﴾ • ﴿ عَمَّ ﴾"
+            },
+            explanation: [
+              "تُسمى كل منهما (حرف غنة مشدد)، وتظهر الغنة فيهما في جميع الأحوال سواء كانت النون أو الميم في اسم أو فعل أو حرف، متوسطة أو متطرفة، موصولة أو مفصولة."
+            ],
+            notes: [
+              "الغنة صفة ملازمة للنون والميم في جميع حالاتهما، وتبلغ كمالها عند التشديد."
+            ],
+            examples: [
+              {
+                verse: "عَمَّ يَتَسَاءَلُونَ",
+                highlight: "عَمَّ",
+                surah: "النبأ",
+                ayah: 1,
+                note: "ميم مشددة؛ تجب فيها الغنة بمقدار حركتين."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "ch-06",
+        num: "الباب 06",
+        title: "أحكام اللامات السواكن",
+        description: "لام التعريف (الشمسية والقمرية)، لام الفعل، لام الاسم، لام الحرف، والأمر.",
+        lessons: [
+          {
+            id: "l-06-01",
+            title: "لام التعريف (الإظهار القمري والإدغام الشمسي)",
+            readTime: "4 دقائق",
+            summary: {
+              definition: "لام ساكنة زائدة عن بنية الكلمة مسبوقة بهمزة وصل، ولها حالتان: الإظهار أو الإدغام.",
+              letters: "القمرية (أبغ حجك وخف عقيمه) • الشمسية (بقية حروف الهجاء)",
+              durationOrRule: "تُظهر اللام قبل الحروف القمرية، وتُدغم في الحروف الشمسية فتُشدد.",
+              quickExample: "﴿ الْحَمْدُ ﴾ • ﴿ الرَّحْمَٰنِ ﴾"
+            },
+            explanation: [
+              "اللام القمرية: لام ساكنة تُظهر عند دخولها على 14 حرفاً مجموعة في (أبغ حجك وخف عقيمه)، وتُضبط في المصحف بالسكون.",
+              "اللام الشمسية: لام ساكنة تُدغم في 14 حرفاً المتبقية، فتُكتب ولا تُنطق ويُشدد الحرف الذي بعدها."
+            ],
+            notes: [
+              "في نحو (الَّذِي، الَّتِي) تُدغم لام التعريف في لام الاسم فتُكتب بلام واحدة مشددة."
+            ],
+            examples: [
+              {
+                verse: "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ",
+                highlight: "الْحَمْدُ ... الْعَالَمِينَ",
+                surah: "الفاتحة",
+                ayah: 2,
+                note: "لام تعريف قمرية مُظهرة لوقوعها قبل الحاء والعين."
+              }
+            ]
+          },
+          {
+            id: "l-06-02",
+            title: "لام الفعل، لام الاسم، لام الحرف، ولام الأمر",
+            readTime: "4 دقائق",
+            summary: {
+              definition: "لامات سواكن أصلية أو زائدة تأتي في الأفعال والأسماء والحروف ولام الأمر.",
+              letters: "ل ساكنة في الأسماء والأفعال والحروف",
+              durationOrRule: "الأصل فيها الإظهار إلا إذا جاء بعدها لام أو راء فتُدغم (في لام الفعل والحرف).",
+              quickExample: "﴿ قُلْ ﴾ • ﴿ هَلْ ﴾ • ﴿ فَلْيَنْظُرِ ﴾"
+            },
+            explanation: [
+              "لام الفعل: تأتي في الماضي والمضارع والأمر مثل (قُلْ، يَلْتَقِطْ)، وحكمها الإظهار إلا إن أتى بعدها لام أو راء مثل (قُل رَّبِّ).",
+              "لام الاسم: أصلية في الاسم وتكون مُظهرة دائماً مثل (سُلْطَاناً، أَلْوَانُكُمْ).",
+              "لام الحرف: لا توجد في القرآن إلا في (هَلْ، بَلْ)، وحكمها الإظهار إلا إذا جاء بعدها لام أو راء مثل (بَل رَّانَ، هَل لَّكُمْ)."
+            ],
+            notes: [
+              "في (بَلْ رَانَ) عند حفص سكت لطيف يمنع الإدغام."
+            ],
+            examples: [
+              {
+                verse: "قُلْ هُوَ اللَّهُ أَحَدٌ",
+                highlight: "قُلْ",
+                surah: "الإخلاص",
+                ayah: 1,
+                note: "لام فعل أمر مُظهرة لوقوعها قبل الهاء."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "ch-07",
+        num: "الباب 07",
+        title: "التفخيم والترقيق",
+        description: "مراتب التفخيم، وحالات الراء، والألف، ولام لفظ الجلالة.",
+        lessons: [
+          {
+            id: "l-07-01",
+            title: "حروف التفخيم ومراتبه ولام لفظ الجلالة",
+            readTime: "5 دقائق",
+            summary: {
+              definition: "التفخيم: سِمَن يعتري الحرف فيمتلئ الفم بصداه؛ والترقيق: نحول يعتري الحرف فلا يمتلئ الفم بصداه.",
+              letters: "حروف التفخيم: خ ، ص ، ض ، غ ، ط ، ق ، ظ",
+              durationOrRule: "تفخيم لام لفظ الجلالة إذا سبق بفتح أو ضم، وترقيقها إذا سبق بكسر.",
+              quickExample: "﴿ اللَّهُ ﴾ • ﴿ بِاللَّهِ ﴾"
+            },
+            explanation: [
+              "حروف الاستعلاء السبعة (خص ضغط قظ) مفخمة قولاً واحداً، وتتفاوت مراتب تفخيمها بحسب حركتها (مفتوح، مضموم، مكسور).",
+              "لام لفظ الجلالة (اللَّه): تُفخّم إذا كان ما قبلها مفتوحاً أو مضموماً مثل (نَصْرُ اللَّهِ، شَهِدَ اللَّهُ)، وتُرقّق إذا كان ما قبلها مكسوراً مثل (بِسْمِ اللَّهِ، لِلَّهِ)."
+            ],
+            notes: [
+              "الألف المدية تتبع ما قبلها تفخيماً وترقيقاً؛ فتُفخّم بعد المفخم وتُرقّق بعد المرقق."
+            ],
+            examples: [
+              {
+                verse: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+                highlight: "بِسْمِ اللَّهِ",
+                surah: "الفاتحة",
+                ayah: 1,
+                note: "لام لفظ الجلالة مرققة لأن ما قبلها مكسور (الميم في بِسْمِ)."
+              }
+            ]
+          },
+          {
+            id: "l-07-02",
+            title: "حالات الراء (التفخيم والترقيق)",
+            readTime: "5 دقائق",
+            summary: {
+              definition: "الراء من الحروف الدائرة بين التفخيم والترقيق بحسب حركتها وحركة ما قبلها أو بعدها.",
+              letters: "الراء (ر)",
+              durationOrRule: "تُفخّم إذا كانت مفتوحة أو مضمومة أو ساكنة بعد فتح أو ضم، وتُرقّق إذا كانت مكسورة أو ساكنة بعد كسر أصلي بشرط عدم وجود حرف استعلاء بعدها في كلمتها.",
+              quickExample: "﴿ رَبِّ ﴾ • ﴿ فِرْعَوْنَ ﴾ • ﴿ الْفَجْرِ ﴾"
+            },
+            explanation: [
+              "تُفخّم الراء إذا كانت مفتوحة أو مضمومة، أو ساكنة بعد فتح أو ضم، أو ساكنة عارضاً للوقف بعد فتح أو ضم أو ألف أو واو مديتين مثل (النَّار، يَشْكُر).",
+              "تُرقّق الراء إذا كانت مكسورة، أو ساكنة بعد كسر أصلي ولم يأتِ بعدها حرف استعلاء في كلمتها مثل (فِرْعَوْنَ، مِرْيَةً)."
+            ],
+            notes: [
+              "انتبه لكلمات مثل (قِرْطَاس، فِرْقَة) حيث جاء حرف الاستعلاء بعد الراء الساكنة في نفس الكلمة."
+            ],
+            examples: [
+              {
+                verse: "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً",
+                highlight: "رَبَّنَا",
+                surah: "البقرة",
+                ayah: 201,
+                note: "الراء مفتوحة؛ حكمها التفخيم."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "ch-08",
+        num: "الباب 08",
+        title: "المد والقصر",
+        description: "المد الأصلي وملحقاته، والمد الفرعي بسبب الهمز أو السكون.",
+        lessons: [
+          {
+            id: "l-08-01",
+            title: "المد الأصلي (الطبيعي) وملحقاته",
+            readTime: "4 دقائق",
+            summary: {
+              definition: "المد الذي لا تقوم ذات الحرف إلا به، ولا يتوقف على سبب من همز أو سكون.",
+              letters: "حروف المد: ا ، و ، ي (بشروطها)",
+              durationOrRule: "مقداره حركتان وصلاً ووقفاً.",
+              quickExample: "﴿ قَالَ ﴾ • ﴿ يَقُولُ ﴾ • ﴿ قِيلَ ﴾"
+            },
+            explanation: [
+              "يشترط في حرف المد: أن تكون الألف ساكنة ولا يكون ما قبلها إلا مفتوحاً، والواو ساكنة مضموماً ما قبلها، والياء ساكنة مكسوراً ما قبلها.",
+              "من ملحقات المد الطبيعي: مد العوض (الوقوف على التنوين المنصوب بألف مد حركتين)، ومد الصلة الصغرى (هاء الضمير المفرد المذكر الواقعة بين متحركين غير همزة)."
+            ],
+            notes: [
+              "لا يُزاد المد الطبيعي عن حركتين ولا يُنقص عنهما عند القراءة بتحقيق أو تدوير أو حدر."
+            ],
+            examples: [
+              {
+                verse: "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
+                highlight: "إِيَّاكَ ... نَسْتَعِينُ",
+                surah: "الفاتحة",
+                ayah: 5,
+                note: "مد طبيعي في الألف والياء حركتان."
+              }
+            ]
+          },
+          {
+            id: "l-08-02",
+            title: "المد الفرعي (بسبب الهمز وبسبب السكون)",
+            readTime: "6 دقائق",
+            summary: {
+              definition: "المد الزائد على المد الطبيعي لسبب: إما همزة أو سكون.",
+              letters: "الواجب المتصل، الجائز المنفصل، العارض للسكون، اللازم",
+              durationOrRule: "المتصل: 4 أو 5 حركات عند حفص • المنفصل: 4 أو 5 حركات • العارض: 2 أو 4 أو 6 حركات • اللازم: 6 حركات.",
+              quickExample: "﴿ جَاءَ ﴾ • ﴿ بِمَا أُنْزِلَ ﴾ • ﴿ الْعَالَمِينَ ﴾ • ﴿ الْحَاقَّةُ ﴾"
+            },
+            explanation: [
+              "المد المتصل: أن يأتي حرف المد وبعده همزة في كلمة واحدة، وحكمه الوجوب عند حفص (4 أو 5 حركات).",
+              "المد المنفصل: أن يأتي حرف المد في آخر الكلمة الأولى والهمزة في أول الكلمة الثانية، وحكمه الجواز عند حفص (4 أو 5 حركات).",
+              "المد العارض للسكون: أن يأتي بعد حرف المد سكون عارض بسبب الوقف، ويمد 2 أو 4 أو 6 حركات.",
+              "المد اللازم: أن يأتي بعد حرف المد سكون أصلي وصلاً ووقفاً، ويمد 6 حركات لزوماً (كلمِي وحرفِي، مثقّل ومخفّف)."
+            ],
+            notes: [
+              "حافظ على تسوية مقدار المد في القراءة الواحدة فلا تخلط بين أوجه المد في الموضع الواحد."
+            ],
+            examples: [
+              {
+                verse: "إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ",
+                highlight: "إِنَّا أَعْطَيْنَاكَ",
+                surah: "الكوثر",
+                ayah: 1,
+                note: "مد منفصل؛ يمد 4 أو 5 حركات عند حفص."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "ch-09",
+        num: "الباب 09",
+        title: "العلاقات بين الحروف",
+        description: "المتماثلان، المتجانسان، المتقاربان، والمتباعدان.",
+        lessons: [
+          {
+            id: "l-09-01",
+            title: "أقسام العلاقات بين الحروف وأحكامها",
+            readTime: "4 دقائق",
+            summary: {
+              definition: "علاقة كل حرفين يلتقيان خطاً أو لفظاً في الكلمة أو الكلمتين من حيث المخرج والصفة.",
+              letters: "متماثلان، متجانسان، متقاربان، متباعدان",
+              durationOrRule: "لكل علاقة أقسام (صغير، كبير، مطلق) وحكم يختلف بحسب نوعها.",
+              quickExample: "﴿ اضْرِب بِّعَصَاكَ ﴾ • ﴿ قَد تَّبَيَّنَ ﴾"
+            },
+            explanation: [
+              "المتماثلان: الحرفان اللذان اتفقا مخرجاً وصفة واسماً (مثل: باء وباء).",
+              "المتجانسان: الحرفان اللذان اتفقا مخرجاً واختلفا في بعض الصفات (مثل: التاء والدال والطاء، أو الذال والظاء والثاء).",
+              "المتقاربان: الحرفان اللذان تقاربا مخرجاً أو صفة أو كليهما.",
+              "المتباعدان: الحرفان اللذان تباعد مخرجهما ولم تتفق صفاتهما."
+            ],
+            notes: [
+              "في باب المتجانسين عند حفص يُدغم حرفا (الدال في التاء) في مواضع مثل (قَد تَّبَيَّنَ)، و(التاء في الطاء) في مثل (وَدَّت طَّائِفَةٌ)."
+            ],
+            examples: [
+              {
+                verse: "قَدْ تَبَيَّنَ الرُّشْدُ مِنَ الْغَيِّ",
+                highlight: "قَدْ تَبَيَّنَ",
+                surah: "البقرة",
+                ayah: 256,
+                note: "دال ساكنة بعدها تاء؛ متجانسان صغير وحكمه الإدغام الكامل."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "ch-10",
+        num: "الباب 10",
+        title: "الوقف والابتداء وهمزة الوصل",
+        description: "أنواع الوقف، علامات المصحف، همزة الوصل والقطع، والتقاء الساكنين.",
+        lessons: [
+          {
+            id: "l-10-01",
+            title: "أنواع الوقف الاختياري وعلاماته",
+            readTime: "4 دقائق",
+            summary: {
+              definition: "الوقف: قطع الصوت على الكلمة القرآنية زمناً يُتنفس فيه عادةً بنية استئناف القراءة.",
+              letters: "الوقف التام، الكافي، الحسن، القبيح",
+              durationOrRule: "يُستحب الوقف على التام والكافي، ويُبتدأ بما بعده؛ أما الحسن فيُوقف عليه ولا يُبتدأ بما بعده إن تعلّق لفظاً أو معنى بما قبله.",
+              quickExample: "﴿ هُدًى لِّلْمُتَّقِينَ ﴾"
+            },
+            explanation: [
+              "الوقف التام: ما تمّ معناه ولم يتعلق بما بعده لفظاً ولا معنى.",
+              "الوقف الكافي: ما تمّ معناه وتعلق بما بعده معنى لا لفظاً.",
+              "الوقف الحسن: ما أفاد معنى يصح الاكتفاء به لكنه متعلق بما بعده لفظاً ومعنى.",
+              "الوقف القبيح: ما أوهم معنى غير مراد أو أخلّ بالمعنى، ولا يجوز تعمده إلا لضرورة."
+            ],
+            notes: [
+              "مراعاة الوقف والابتداء تحفظ المعاني القرآنية وتمنع الإيهام."
+            ],
+            examples: [
+              {
+                verse: "ذَٰلِكَ الْكِتَابُ لَا رَيْبَ ۛ فِيهِ ۛ هُدًى لِلْمُتَّقِينَ",
+                highlight: "لَا رَيْبَ ۛ فِيهِ",
+                surah: "البقرة",
+                ayah: 2,
+                note: "مثال على علامات الوقف المتعانق في المصحف."
+              }
+            ]
+          },
+          {
+            id: "l-10-02",
+            title: "همزة الوصل والقطع والتقاء الساكنين",
+            readTime: "4 دقائق",
+            summary: {
+              definition: "همزة الوصل: تُثبت في الابتداء وتسقط في الدرج؛ وهمزة القطع: تُثبت في الابتداء والدرج.",
+              letters: "ا (همزة الوصل) • أ / إ / ؤ / ئـ (همزة القطع)",
+              durationOrRule: "تُكسر همزة الوصل عند الابتداء في الأفعال إذا كان ثالث الفعل مفتوحاً أو مكسوراً، وتُضم إذا كان ثالثه مضموماً ضماً لازماً.",
+              quickExample: "﴿ اهْدِنَا ﴾ • ﴿ اعْبُدُوا ﴾"
+            },
+            explanation: [
+              "عند التقاء ساكنين في كلمة واحدة يُمد الحرف الأول مداً لازماً (مثل: دَآبَّة)، وعند التقاء ساكنين في كلمتين يُتخلص من الساكن الأول غالباً بالحذف (إن كان حرف مد) أو بالتحريك بالكسر غالباً (مثل: قُلِ اللَّهُمَّ)."
+            ],
+            notes: [
+              "في (امْرُؤٌ / ابْنُمْ / امْرَأَتُ) تُراعى أحكام همزة الوصل وحركة الحرف الثالث."
+            ],
+            examples: [
+              {
+                verse: "اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ",
+                highlight: "اهْدِنَا",
+                surah: "الفاتحة",
+                ayah: 6,
+                note: "تُكسر همزة الوصل عند الابتداء لأن ثالث الفعل (الدال) مفتوح."
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    let currentChapterId = TAJWEED_DATA[0].id;
+
+    function renderChapters(list) {
+      const grid = document.getElementById('chaptersGrid');
+      const countLabel = document.getElementById('chaptersCountLabel');
+      countLabel.textContent = `${list.length} من ${TAJWEED_DATA.length} أبواب`;
+
+      if (!list.length) {
+        grid.innerHTML = `<div class="content-card" style="grid-column:1/-1; text-align:center;">لا توجد نتائج مطابقة لبحثك.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(ch => `
+        <div class="chapter-card" onclick="openChapter('${ch.id}')">
+          <div>
+            <div class="chapter-top">
+              <span class="chapter-num">${ch.num}</span>
+              <span style="font-size:0.8rem; color:var(--text-muted);">📚 ${ch.lessons.length} دروس</span>
+            </div>
+            <h4>${ch.title}</h4>
+            <p>${ch.description}</p>
+          </div>
+          <div class="chapter-meta">تصفح الدروس ←</div>
+        </div>
+      `).join('');
+    }
+
+    function filterContent() {
+      const query = document.getElementById('chapterSearch').value.trim();
+      if (!query) {
+        renderChapters(TAJWEED_DATA);
+        return;
+      }
+
+      const filtered = TAJWEED_DATA.filter(ch => {
+        const inChapter = ch.title.includes(query) || ch.description.includes(query);
+        const inLessons = ch.lessons.some(l =>
+          l.title.includes(query) ||
+          l.summary.definition.includes(query) ||
+          l.summary.letters.includes(query)
+        );
+        return inChapter || inLessons;
+      });
+
+      renderChapters(filtered);
+    }
+
+    function openChapter(chapterId) {
+      const chapter = TAJWEED_DATA.find(c => c.id === chapterId);
+      if (!chapter) return;
+
+      currentChapterId = chapter.id;
+      document.getElementById('chapterDetailNum').textContent = chapter.num;
+      document.getElementById('chapterDetailTitle').textContent = chapter.title;
+      document.getElementById('chapterDetailDesc').textContent = chapter.description;
+
+      const listEl = document.getElementById('chapterLessonsList');
+      listEl.innerHTML = chapter.lessons.map((lesson, index) => `
+        <div class="lesson-item" onclick="openLesson('${chapter.id}', '${lesson.id}')">
+          <div>
+            <h4>${index + 1}. ${lesson.title}</h4>
+            <span>⏱️ وقت القراءة: ${lesson.readTime}</span>
+          </div>
+          <span style="color:var(--primary); font-weight:800;">اقرأ ←</span>
+        </div>
+      `).join('');
+
+      navigateTo('chapter');
+    }
+
+    function openLesson(chapterId, lessonId) {
+      const chapter = TAJWEED_DATA.find(c => c.id === chapterId);
+      if (!chapter) return;
+      const lesson = chapter.lessons.find(l => l.id === lessonId);
+      if (!lesson) return;
+
+      currentChapterId = chapter.id;
+
+      const explanationsHtml = lesson.explanation
+        .map(item => `<li>${item}</li>`)
+        .join('');
+
+      const notesHtml = lesson.notes
+        .map(note => `<div class="note-box">💡 <strong>تنبيه وفائدة:</strong> ${note}</div>`)
+        .join('');
+
+      const examplesHtml = lesson.examples.map(ex => {
+        const formattedVerse = ex.highlight && ex.verse.includes(ex.highlight)
+          ? ex.verse.replace(ex.highlight, `<span class="tajweed-highlight">${ex.highlight}</span>`)
+          : ex.verse;
+
+        return `
+          <div class="example-card">
+            <div class="quran-example">﴿ ${formattedVerse} ﴾</div>
+            <div class="example-meta">
+              <strong>سورة ${ex.surah} — آية ${ex.ayah}</strong> • ${ex.note}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('lessonDetailContent').innerHTML = `
+        <span class="chapter-num">${chapter.num} • ${chapter.title}</span>
+        <h2 style="margin-top:8px;">${lesson.title}</h2>
+
+        <div class="summary-box">
+          <p><strong>📌 الخلاصة السريعة:</strong></p>
+          <p>• <strong>التعريف:</strong> ${lesson.summary.definition}</p>
+          <p>• <strong>الحروف / الأقسام:</strong> ${lesson.summary.letters}</p>
+          <p>• <strong>الحكم / المقدار:</strong> ${lesson.summary.durationOrRule}</p>
+          <p>• <strong>مثال سريع:</strong> ${lesson.summary.quickExample}</p>
+        </div>
+
+        <h3>الشرح التفصيلي</h3>
+        <ul class="bullet-list">${explanationsHtml}</ul>
+
+        ${notesHtml}
+
+        <h3>أمثلة قرآنية تطبيقية</h3>
+        ${examplesHtml}
+      `;
+
+      navigateTo('lesson');
+    }
+
+    function openFirstChapter() {
+      openChapter(TAJWEED_DATA[0].id);
+    }
+
+    function openFirstLesson() {
+      const firstCh = TAJWEED_DATA[0];
+      if (firstCh && firstCh.lessons[0]) {
+        openLesson(firstCh.id, firstCh.lessons[0].id);
+      }
+    }
+
+    function backToCurrentChapter() {
+      openChapter(currentChapterId);
+    }
+
+    function navigateTo(pageId) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      const target = document.getElementById('page-' + pageId);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      const navKey = pageId === 'lesson' ? 'chapter' : pageId;
+      const navBtn = document.getElementById('nav-' + navKey);
+      if (navBtn) navBtn.classList.add('active');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark-mode');
+      const isDark = document.body.classList.contains('dark-mode');
+      localStorage.setItem('mutqin_dark', isDark ? '1' : '0');
+    }
+
+    function changeFontSize(size) {
+      document.documentElement.style.setProperty('--base-font-size', size);
+      localStorage.setItem('mutqin_fontsize', size);
+    }
+
+    function toggleTajweedColors() {
+      document.body.classList.toggle('no-tajweed-colors');
+      const isOff = document.body.classList.contains('no-tajweed-colors');
+      document.getElementById('tajweedColorLabel').textContent = isOff ? 'مُعطل ❌' : 'مُفعّل ✅';
+      localStorage.setItem('mutqin_no_colors', isOff ? '1' : '0');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderChapters(TAJWEED_DATA);
+
+      if (localStorage.getItem('mutqin_dark') === '1') {
+        document.body.classList.add('dark-mode');
+      }
+
+      const savedSize = localStorage.getItem('mutqin_fontsize');
+      if (savedSize) {
+        document.documentElement.style.setProperty('--base-font-size', savedSize);
+        document.getElementById('fontSizeSelect').value = savedSize;
+      }
+
+      if (localStorage.getItem('mutqin_no_colors') === '1') {
+        document.body.classList.add('no-tajweed-colors');
+        document.getElementById('tajweedColorLabel').textContent = 'مُعطل ❌';
+      }
+    });
+  </script>
+</body>
+</html>
