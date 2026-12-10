@@ -1,13 +1,15 @@
-const CACHE_NAME = 'mutqin-tajweed-v1';
+const APP_VERSION = 'v1.1.0';
+const CACHE_NAME = `mutqin-tajweed-${APP_VERSION}`;
+
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './icons/icon-192.png',
-  './icons/icon-512.png'
+  './icon-192.png',
+  './icon-512.png'
 ];
 
-// تثبيت Service Worker وتخزين الملفات الأساسية
+// تثبيت Service Worker وتخزين ملفات الإصدار v1.1.0
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
@@ -24,7 +26,9 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
       Promise.all(
-        keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))
+        keys
+          .filter((key) => key !== CACHE_NAME)
+          .map((key) => caches.delete(key))
       )
     )
   );
