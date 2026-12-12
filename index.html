@@ -1473,6 +1473,7 @@
 
     function showToast(message) {
       const toast = document.getElementById('toastBox');
+      if (!toast) return;
       toast.textContent = message;
       toast.classList.add('show');
       clearTimeout(window.toastTimer);
@@ -1483,16 +1484,67 @@
 
     async function sharePayload(title, text) {
       const url = window.location.href;
-      const shareBody = `${text}\n${url}`;  if (navigator.share) { try { await navigator.share({ title, text, url }); return; } catch (err) { if (err && err.name === 'AbortError') return; } }  if (navigator.clipboard && navigator.clipboard.writeText) { try { await navigator.clipboard.writeText(shareBody); showToast('تم نسخ النص والرابط إلى الحافظة ✅'); return; } catch (err) { // fallback below } }  const tempInput = document.createElement('textarea'); tempInput.value = shareBody; document.body.appendChild(tempInput); tempInput.select(); try { document.execCommand('copy'); showToast('تم نسخ النص والرابط إلى الحافظة ✅'); } catch (e) { showToast('تعذّر النسخ تلقائياً، يمكنك نسخ الرابط من شريط العنوان'); } document.body.removeChild(tempInput); }  function shareApp() { const title = 'المُتقِن في التجويد \vert{} Mutqin-tajweed'; const text = 'مرجع علمي شامل وميسّر لأحكام تجويد القرآن الكريم على رواية حفص عن عاصم — تطبيق المُتقِن في التجويد:'; sharePayload(title, text); }  function shareCurrentLesson() { if (!currentLessonContext) { shareApp(); return; } const { chapter, lesson } = currentLessonContext; const firstExample = lesson.examples && lesson.examples[0] ? `\nمثال: ﴿ ${lesson.examples[0].verse} ﴾ (${lesson.examples[0].surah}:${lesson.examples[0].ayah})`
+      const shareBody = `${text}\n${url}`;
+
+      if (navigator.share) {
+        try {
+          await navigator.share({ title, text, url });
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+          await navigator.clipboard.writeText(shareBody);
+          showToast('تم نسخ النص والرابط إلى الحافظة ✅');
+          return;
+        } catch (err) {
+          // fallback below
+        }
+      }
+
+      const tempInput = document.createElement('textarea');
+      tempInput.value = shareBody;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast('تم نسخ النص والرابط إلى الحافظة ✅');
+      } catch (e) {
+        showToast('تعذّر النسخ تلقائياً، يمكنك نسخ الرابط من شريط العنوان');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    function shareApp() {
+      const title = 'المُتقِن في التجويد | Mutqin-tajweed';
+      const text = 'مرجع علمي شامل وميسّر لأحكام تجويد القرآن الكريم على رواية حفص عن عاصم — تطبيق المُتقِن في التجويد:';
+      sharePayload(title, text);
+    }
+
+    function shareCurrentLesson() {
+      if (!currentLessonContext) {
+        shareApp();
+        return;
+      }
+      const { chapter, lesson } = currentLessonContext;
+      const firstExample = lesson.examples && lesson.examples[0]
+        ? `\nمثال: ﴿ ${lesson.examples[0].verse} ﴾ (${lesson.examples[0].surah}: ${lesson.examples[0].ayah})`
         : '';
-      const title = `${lesson.title} — المُتقِن في التجويد`; const text = `📖 ${chapter.num} (${chapter.title}) —${lesson.title}\nالخلاصة: ${lesson.summary.definition}${firstExample}\nمن تطبيق المُتقِن في التجويد:`;
+      const title = `${lesson.title} — المُتقِن في التجويد`;
+      const text = `📖 ${chapter.num} (${chapter.title}) — ${lesson.title}\nالخلاصة: ${lesson.summary.definition}${firstExample}\nمن تطبيق المُتقِن في التجويد:`;
       sharePayload(title, text);
     }
 
     function renderChapters(list) {
       const grid = document.getElementById('chaptersGrid');
       const countLabel = document.getElementById('chaptersCountLabel');
-      countLabel.textContent = `${list.length} من ${TAJWEED_DATA.length} أبواب`;
+      if (!grid) return;
+      if (countLabel) {
+        countLabel.textContent = `${list.length} من ${TAJWEED_DATA.length} أبواب`;
+      }
 
       if (!list.length) {
         grid.innerHTML = `<div class="content-card" style="grid-column:1/-1; text-align:center;">لا توجد نتائج مطابقة لبحثك.</div>`;
@@ -1544,58 +1596,4 @@
       document.getElementById('chapterDetailDesc').textContent = chapter.description;
 
       const listEl = document.getElementById('chapterLessonsList');
-      listEl.innerHTML = chapter.lessons.map((lesson, index) => `
-        <div class="lesson-item" onclick="openLesson('${chapter.id}', '${lesson.id}')">
-          <div>
-            <h4>${index + 1}.${lesson.title}</h4>
-            <span>⏱️ وقت القراءة: ${lesson.readTime}</span>
-          </div>
-          <span style="color:var(--primary); font-weight:800;">اقرأ ←</span>
-        </div>
-      `).join('');
-
-      navigateTo('chapter');
-    }
-
-    function openLesson(chapterId, lessonId) {
-      const chapter = TAJWEED_DATA.find(c => c.id === chapterId);
-      if (!chapter) return;
-      const lesson = chapter.lessons.find(l => l.id === lessonId);
-      if (!lesson) return;
-
-      currentChapterId = chapter.id;
-      currentLessonContext = { chapter, lesson };
-
-      const explanationsHtml = lesson.explanation
-        .map(item => `<li>${item}</li>`)
-        .join('');
-
-      const notesHtml = lesson.notes
-        .map(note => `<div class="note-box">💡 <strong>تنبيه وفائدة:</strong> ${note}</div>`)
-        .join('');
-
-      const examplesHtml = lesson.examples.map(ex => {
-        const formattedVerse = ex.highlight && ex.verse.includes(ex.highlight)
-          ? ex.verse.replace(ex.highlight, `<span class="tajweed-highlight">${ex.highlight}</span>`)
-          : ex.verse;
-
-        return `
-          <div class="example-card">
-            <div class="quran-example">﴿ ${formattedVerse} ﴾</div>
-            <div class="example-meta">
-              <strong>سورة ${ex.surah} — آية ${ex.ayah}</strong> •${ex.note}
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      document.getElementById('lessonDetailContent').innerHTML = `
-        <span class="chapter-num">${chapter.num} •${chapter.title}</span>
-        <div class="lesson-header-row">
-          <h2>${lesson.title}</h2>
-          <button class="btn btn-share" onclick="shareCurrentLesson()">📤 مشاركة الدرس</button>
-        </div>
-
-        <div class="summary-box">
-          <p><strong>📌 الخلاصة السريعة:</strong></p>
-          <p>• <strong>التعريف:</strong> ${lesson.summary
+      listEl.innerHTML =
