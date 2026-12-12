@@ -238,15 +238,6 @@
       background: rgba(255, 255, 255, 0.22);
     }
 
-    .btn-share {
-      background-color: var(--primary);
-      color: #FFFFFF;
-    }
-
-    .btn-share:hover {
-      background-color: var(--primary-light);
-    }
-
     .search-box {
       margin-bottom: 24px;
     }
@@ -360,24 +351,6 @@
       color: var(--accent);
       font-size: 1.05rem;
       margin: 18px 0 8px;
-    }
-
-    .lesson-header-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-top: 8px;
-      margin-bottom: 14px;
-      border-bottom: 2px solid var(--accent-soft);
-      padding-bottom: 10px;
-    }
-
-    .lesson-header-row h2 {
-      border-bottom: none;
-      padding-bottom: 0;
-      margin-bottom: 0;
     }
 
     .lesson-item {
@@ -536,31 +509,6 @@
       color: var(--primary);
     }
 
-    .toast {
-      position: fixed;
-      bottom: 76px;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background-color: #141A17;
-      color: #FFFFFF;
-      padding: 10px 18px;
-      border-radius: 12px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease, transform 0.25s ease;
-      z-index: 200;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
-      max-width: 90%;
-      text-align: center;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -630,9 +578,6 @@
           <button class="btn btn-outline-light" onclick="openFirstLesson()">
             ✨ ابدأ أول درس
           </button>
-          <button class="btn btn-outline-light" onclick="shareApp()">
-            📤 مشاركة التطبيق
-          </button>
         </div>
       </div>
 
@@ -648,7 +593,6 @@
       <div class="chapters-grid" id="chaptersGrid"></div>
 
       <div class="footer-links">
-        <button class="link-pill" onclick="shareApp()">📤 مشاركة التطبيق</button>
         <button class="link-pill" onclick="navigateTo('settings')">⚙️ الإعدادات</button>
         <button class="link-pill" onclick="navigateTo('privacy')">🛡️ سياسة الخصوصية</button>
         <button class="link-pill" onclick="navigateTo('developer')">👨‍💻 تعريف بالمطور</button>
@@ -707,14 +651,6 @@
             <p>تمييز موضع الحكم التجويدي بلون مختلف داخل الآيات</p>
           </div>
           <button class="toggle-btn" onclick="toggleTajweedColors()" id="tajweedColorLabel">مُفعّل ✅</button>
-        </div>
-
-        <div class="setting-row">
-          <div class="setting-info">
-            <h4>مشاركة التطبيق</h4>
-            <p>أرسل رابط مرجع «المُتقِن في التجويد» لمن تحب</p>
-          </div>
-          <button class="toggle-btn" onclick="shareApp()">📤 مشاركة</button>
         </div>
 
         <div class="setting-row">
@@ -787,8 +723,6 @@
     </section>
 
   </main>
-
-  <div class="toast" id="toastBox" role="status" aria-live="polite"></div>
 
   <nav class="bottom-nav">
     <button class="nav-item active" id="nav-home" onclick="navigateTo('home')">
@@ -1469,82 +1403,27 @@
     ];
 
     let currentChapterId = TAJWEED_DATA[0].id;
-    let currentLessonContext = null;
-
-    function showToast(message) {
-      const toast = document.getElementById('toastBox');
-      if (!toast) return;
-      toast.textContent = message;
-      toast.classList.add('show');
-      clearTimeout(window.toastTimer);
-      window.toastTimer = setTimeout(() => {
-        toast.classList.remove('show');
-      }, 2600);
-    }
-
-    async function sharePayload(title, text) {
-      const url = window.location.href;
-      const shareBody = `${text}\n${url}`;
-
-      if (navigator.share) {
-        try {
-          await navigator.share({ title, text, url });
-          return;
-        } catch (err) {
-          if (err && err.name === 'AbortError') return;
-        }
-      }
-
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        try {
-          await navigator.clipboard.writeText(shareBody);
-          showToast('تم نسخ النص والرابط إلى الحافظة ✅');
-          return;
-        } catch (err) {
-          // fallback below
-        }
-      }
-
-      const tempInput = document.createElement('textarea');
-      tempInput.value = shareBody;
-      document.body.appendChild(tempInput);
-      tempInput.select();
-      try {
-        document.execCommand('copy');
-        showToast('تم نسخ النص والرابط إلى الحافظة ✅');
-      } catch (e) {
-        showToast('تعذّر النسخ تلقائياً، يمكنك نسخ الرابط من شريط العنوان');
-      }
-      document.body.removeChild(tempInput);
-    }
 
     function shareApp() {
-      const title = 'المُتقِن في التجويد | Mutqin-tajweed';
-      const text = 'مرجع علمي شامل وميسّر لأحكام تجويد القرآن الكريم على رواية حفص عن عاصم — تطبيق المُتقِن في التجويد:';
-      sharePayload(title, text);
-    }
+      const shareData = {
+        title: 'Mutqin-tajweed | المُتقِن في التجويد',
+        text: 'المُتقِن في التجويد — مرجع علمي شامل وميسّر لأحكام تجويد القرآن الكريم على رواية حفص عن عاصم:',
+        url: window.location.href
+      };
 
-    function shareCurrentLesson() {
-      if (!currentLessonContext) {
-        shareApp();
-        return;
+      if (navigator.share) {
+        navigator.share(shareData).catch(() => {});
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(`${shareData.text}\n${shareData.url}`).then(() => {
+          alert('تم نسخ رابط التطبيق إلى الحافظة.');
+        }).catch(() => {});
       }
-      const { chapter, lesson } = currentLessonContext;
-      const firstExample = lesson.examples && lesson.examples[0]
-        ? `\nمثال: ﴿ ${lesson.examples[0].verse} ﴾ (${lesson.examples[0].surah}: ${lesson.examples[0].ayah})`
-        : '';
-      const title = `${lesson.title} — المُتقِن في التجويد`;
-      const text = `📖 ${chapter.num} (${chapter.title}) — ${lesson.title}\nالخلاصة: ${lesson.summary.definition}${firstExample}\nمن تطبيق المُتقِن في التجويد:`;
-      sharePayload(title, text);
     }
 
     function renderChapters(list) {
       const grid = document.getElementById('chaptersGrid');
       const countLabel = document.getElementById('chaptersCountLabel');
-      if (!grid) return;
-      if (countLabel) {
-        countLabel.textContent = `${list.length} من ${TAJWEED_DATA.length} أبواب`;
-      }
+      countLabel.textContent = `${list.length} من ${TAJWEED_DATA.length} أبواب`;
 
       if (!list.length) {
         grid.innerHTML = `<div class="content-card" style="grid-column:1/-1; text-align:center;">لا توجد نتائج مطابقة لبحثك.</div>`;
@@ -1596,4 +1475,146 @@
       document.getElementById('chapterDetailDesc').textContent = chapter.description;
 
       const listEl = document.getElementById('chapterLessonsList');
-      listEl.innerHTML =
+      listEl.innerHTML = chapter.lessons.map((lesson, index) => `
+        <div class="lesson-item" onclick="openLesson('${chapter.id}', '${lesson.id}')">
+          <div>
+            <h4>${index + 1}. ${lesson.title}</h4>
+            <span>⏱️ وقت القراءة: ${lesson.readTime}</span>
+          </div>
+          <span style="color:var(--primary); font-weight:800;">اقرأ ←</span>
+        </div>
+      `).join('');
+
+      navigateTo('chapter');
+    }
+
+    function openLesson(chapterId, lessonId) {
+      const chapter = TAJWEED_DATA.find(c => c.id === chapterId);
+      if (!chapter) return;
+      const lesson = chapter.lessons.find(l => l.id === lessonId);
+      if (!lesson) return;
+
+      currentChapterId = chapter.id;
+
+      const explanationsHtml = lesson.explanation
+        .map(item => `<li>${item}</li>`)
+        .join('');
+
+      const notesHtml = lesson.notes
+        .map(note => `<div class="note-box">💡 <strong>تنبيه وفائدة:</strong> ${note}</div>`)
+        .join('');
+
+      const examplesHtml = lesson.examples.map(ex => {
+        const formattedVerse = ex.highlight && ex.verse.includes(ex.highlight)
+          ? ex.verse.replace(ex.highlight, `<span class="tajweed-highlight">${ex.highlight}</span>`)
+          : ex.verse;
+
+        return `
+          <div class="example-card">
+            <div class="quran-example">﴿ ${formattedVerse} ﴾</div>
+            <div class="example-meta">
+              <strong>سورة ${ex.surah} — آية ${ex.ayah}</strong> • ${ex.note}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('lessonDetailContent').innerHTML = `
+        <span class="chapter-num">${chapter.num} • ${chapter.title}</span>
+        <h2 style="margin-top:8px;">${lesson.title}</h2>
+
+        <div class="summary-box">
+          <p><strong>📌 الخلاصة السريعة:</strong></p>
+          <p>• <strong>التعريف:</strong> ${lesson.summary.definition}</p>
+          <p>• <strong>الحروف / الأقسام:</strong> ${lesson.summary.letters}</p>
+          <p>• <strong>الحكم / المقدار:</strong> ${lesson.summary.durationOrRule}</p>
+          <p>• <strong>مثال سريع:</strong> ${lesson.summary.quickExample}</p>
+        </div>
+
+        <h3>الشرح التفصيلي</h3>
+        <ul class="bullet-list">${explanationsHtml}</ul>
+
+        ${notesHtml}
+
+        <h3>أمثلة قرآنية تطبيقية</h3>
+        ${examplesHtml}
+      `;
+
+      navigateTo('lesson');
+    }
+
+    function openFirstChapter() {
+      openChapter(TAJWEED_DATA[0].id);
+    }
+
+    function openFirstLesson() {
+      const firstCh = TAJWEED_DATA[0];
+      if (firstCh && firstCh.lessons[0]) {
+        openLesson(firstCh.id, firstCh.lessons[0].id);
+      }
+    }
+
+    function backToCurrentChapter() {
+      openChapter(currentChapterId);
+    }
+
+    function navigateTo(pageId) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      const target = document.getElementById('page-' + pageId);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      const navKey = pageId === 'lesson' ? 'chapter' : pageId;
+      const navBtn = document.getElementById('nav-' + navKey);
+      if (navBtn) navBtn.classList.add('active');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark-mode');
+      const isDark = document.body.classList.contains('dark-mode');
+      localStorage.setItem('mutqin_dark', isDark ? '1' : '0');
+    }
+
+    function changeFontSize(size) {
+      document.documentElement.style.setProperty('--base-font-size', size);
+      localStorage.setItem('mutqin_fontsize', size);
+    }
+
+    function toggleTajweedColors() {
+      document.body.classList.toggle('no-tajweed-colors');
+      const isOff = document.body.classList.contains('no-tajweed-colors');
+      document.getElementById('tajweedColorLabel').textContent = isOff ? 'مُعطل ❌' : 'مُفعّل ✅';
+      localStorage.setItem('mutqin_no_colors', isOff ? '1' : '0');
+    }
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch((err) => {
+          console.warn('ServiceWorker registration failed:', err);
+        });
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderChapters(TAJWEED_DATA);
+
+      if (localStorage.getItem('mutqin_dark') === '1') {
+        document.body.classList.add('dark-mode');
+      }
+
+      const savedSize = localStorage.getItem('mutqin_fontsize');
+      if (savedSize) {
+        document.documentElement.style.setProperty('--base-font-size', savedSize);
+        document.getElementById('fontSizeSelect').value = savedSize;
+      }
+
+      if (localStorage.getItem('mutqin_no_colors') === '1') {
+        document.body.classList.add('no-tajweed-colors');
+        document.getElementById('tajweedColorLabel').textContent = 'مُعطل ❌';
+      }
+    });
+  </script>
+</body>
+</html>
