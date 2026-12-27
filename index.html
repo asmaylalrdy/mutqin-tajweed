@@ -1616,5 +1616,44 @@
       }
     });
   </script>
+<!-- زر التثبيت + تصليحات المحتوى -->
+<script>
+(function () {
+  // تصليح مثال الإخفاء
+  const ikhfa = TAJWEED_DATA[3].lessons[3].examples[0];
+  ikhfa.verse = 'مَنْ كَانَ عَدُوًّا لِلَّهِ وَمَلَائِكَتِهِ';
+  ikhfa.highlight = 'مَنْ كَانَ';
+  ikhfa.ayah = 98;
+
+  // عبارات الحفظ ليست آيات
+  TAJWEED_DATA[2].lessons[0].summary.quickExample =
+    '«فَحَثَّهُ شَخْصٌ سَكَتَ» • «خُصَّ ضَغْطٍ قِظْ»';
+
+  // زر التثبيت
+  if (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone) return;
+
+  let installEvent = null;
+  const btn = document.createElement('button');
+  btn.className = 'btn btn-gold';
+  btn.textContent = '📲 ثبّت التطبيق';
+  btn.style.cssText = 'position:fixed; bottom:96px; left:16px; z-index:200; box-shadow:0 4px 14px rgba(0,0,0,.3);';
+  document.body.appendChild(btn);
+
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    installEvent = e;
+  });
+  window.addEventListener('appinstalled', function () { btn.remove(); });
+
+  btn.onclick = function () {
+    if (installEvent) {
+      installEvent.prompt();
+      installEvent = null;
+    } else {
+      alert('من قائمة المتصفح اختار "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية".\nفي الآيفون: زر المشاركة ثم "إضافة إلى الشاشة الرئيسية".');
+    }
+  };
+})();
+</script>
 </body>
 </html>
