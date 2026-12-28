@@ -1652,5 +1652,90 @@
   };
 })();
 </script>
+<!-- الاستماع للخلاصة والشرح -->
+<script>
+(function () {
+  if (!('speechSynthesis' in window)) return;
+  const LABEL = '🔊 استمع';
+  let active = null, session = 0;
+
+  function stop() {
+    session++;
+    speechSynthesis.cancel();
+    if (active) active.textContent = LABEL;
+    active = null;
+  }
+
+  function play(btn, texts) {
+    const wasActive = active === btn;
+    stop();
+    if (wasActive) return;
+
+    const voices = speechSynthesis.getVoices();
+    const voice = voices.find(v => v.lang.startsWith('ar') && v.localService)
+               || voices.find(v => v.lang.startsWith('ar'));
+    if (voices.length && !voice) {
+      alert('لا يوجد صوت عربي في جهازك. ثبّته من إعدادات "تحويل النص إلى كلام".');
+      return;
+    }
+
+    // الآيات بين ﴿ ﴾ لا تُقرأ بالصوت الآلي
+    const parts = texts
+      .map(t => t.replace(/﴿[^﴾]*﴾/g, '').replace(/[•📌]/g, ''))
+      .join('. ')
+      .split(/[.؛]/)
+      .map(t => t.trim())
+      .filter(Boolean);
+    if (!parts.length) return;
+
+    active = btn;
+    btn.textContent = '⏹️ إيقاف';
+    const mine = session;
+
+    parts.forEach(function (text, i) {
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'ar-SA';
+      u.rate = 0.9;
+      if (voice) u.voice = voice;
+      if (i === parts.length - 1) u.onend = function () { if (mine === session) stop(); };
+      u.onerror = function () { if (mine === session) stop(); };
+      speechSynthesis.speak(u);
+    });
+  }
+
+  function makeButton(getTexts) {
+    const b = document.createElement('button');
+    b.className = 'link-pill tts-btn';
+    b.textContent = LABEL;
+    b.style.marginBottom = '10px';
+    b.onclick = function () { play(b, getTexts()); };
+    return b;
+  }
+
+  const box = document.getElementById('lessonDetailContent');
+
+  new MutationObserver(function () {
+    if (box.querySelector('.tts-btn')) return;
+    stop();
+    const summary = box.querySelector('.summary-box');
+    const list = box.querySelector('.bullet-list');
+    if (!summary || !list) return;
+
+    summary.appendChild(makeButton(() =>
+      [...summary.querySelectorAll('p')]
+        .map(p => p.textContent)
+        .filter(t => !t.includes('مثال سريع'))
+    ));
+    list.before(makeButton(() =>
+      [...list.querySelectorAll('li')].map(li => li.textContent)
+    ));
+  }).observe(box, { childList: true });
+
+  const oldNavigate = window.navigateTo;
+  window.navigateTo = function (page) { stop(); oldNavigate(page); };
+  window.addEventListener('pagehide', stop);
+  speechSynthesis.getVoices();
+})();
+</script>
 </body>
 </html>
