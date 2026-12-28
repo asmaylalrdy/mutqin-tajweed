@@ -1674,10 +1674,7 @@
     const voices = speechSynthesis.getVoices();
     const voice = voices.find(v => v.lang.startsWith('ar') && v.localService)
                || voices.find(v => v.lang.startsWith('ar'));
-    if (voices.length && !voice) {
-      alert('لا يوجد صوت عربي في جهازك. ثبّته من إعدادات "تحويل النص إلى كلام".');
-      return;
-    }
+    
 
     // الآيات بين ﴿ ﴾ لا تُقرأ بالصوت الآلي
     const parts = texts
